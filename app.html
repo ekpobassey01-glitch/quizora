@@ -124,6 +124,57 @@ function loadSettings(){$("setPrice").value=settings.price;$("setOpay").value=se
 function saveSettings(){settings={price:parseInt($("setPrice").value)||2000,opay:$("setOpay").value,opayName:$("setOpayName").value,whats:$("setWhats").value,freeLimit:parseInt($("setFreeLimit").value),timer:parseInt($("setTimer").value)};localStorage.setItem("quizora_settings",JSON.stringify(settings));$("overviewPay").textContent=`Opay: ${settings.opay} - ${settings.opayName} | WhatsApp: ${settings.whats} | Price: ₦${settings.price.toLocaleString()} / 1 Year`;alert("Settings Saved ✅");updateHome()}
 function changePassword(){let old=localStorage.getItem("quizora_admin_pass");if($("changePassOld").value!==old)return alert("Old password wrong");if(!$("changePassNew").value)return alert("Enter new password");localStorage.setItem("quizora_admin_pass",$("changePassNew").value);alert("Password Changed ✅")}
 function clearAllData(){if(confirm("Delete EVERYTHING?")){localStorage.clear();location.reload()}}
+function exportQuizoraBackup() {
+  try {
+    const backup = {
+      app: "QUIZORA CBT",
+      backupDate: new Date().toISOString(),
+      storage: {}
+    };
+
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      backup.storage[key] = localStorage.getItem(key);
+    }
+
+    const file = new Blob(
+      [JSON.stringify(backup, null, 2)],
+      { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "QUIZORA-COMPLETE-BACKUP-" +
+      new Date().toISOString().slice(0, 10) + ".json";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+    alert("QUIZORA BACKUP DOWNLOADED SUCCESSFULLY. Keep the file safe.");
+  } catch (error) {
+    alert("Backup failed: " + error.message);
+  }
+}
+
+function addQuizoraBackupButton() {
+  const settingsPanel = document.getElementById("tab-settings");
+  if (!settingsPanel || document.getElementById("quizoraBackupBtn")) return;
+
+  const button = document.createElement("button");
+  button.id = "quizoraBackupBtn";
+  button.className = "btn b-green";
+  button.textContent = "⬇️ DOWNLOAD COMPLETE QUIZORA BACKUP";
+  button.onclick = exportQuizoraBackup;
+
+  settingsPanel.insertBefore(button, settingsPanel.children[1]);
+}
+
+addQuizoraBackupButton();
 init();
 </script>
 </body>
