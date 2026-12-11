@@ -8,14 +8,14 @@ export default {
       if (request.method === "OPTIONS") return new Response(null, {headers:{"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET,POST,OPTIONS","Access-Control-Allow-Headers":"Content-Type"}});
       if (!DB) return json({ok:false, error:"D1 DB binding missing - check wrangler.toml"}, 500);
       await DB.prepare(`CREATE TABLE IF NOT EXISTS pins (code TEXT PRIMARY KEY, subject TEXT, used INTEGER DEFAULT 0, bound_device TEXT, created_at INTEGER, expires_at INTEGER)`).run();
-      // Fix old PINs created before expiry existed: expiry = created + 1 year
-      await DB.prepare(`UPDATE pins SET expires_at = created_at + 31536000000 WHERE expires_at IS NULL`).run();
+      try { await DB.prepare(`ALTER TABLE pins ADD COLUMN expires_at INTEGER`).run(); } catch(e) {}
+      try { await DB.prepare(`UPDATE pins SET expires_at = created_at + 31536000000 WHERE expires_at IS NULL`).run(); } catch(e) {}
       if (path === "/api/generate-pin" && request.method === "POST") {
         const b = await request.json().catch(()=>({}));
         if (b.admin !== env.ADMIN_PIN) return json({ok:false, error:"wrong admin"}, 403);
         const code = "QZ-" + Math.random().toString(36).slice(2,7).toUpperCase();
         const now = Date.now();
-        const expiresAt = now + 365*24*60*60*1000; // 1 YEAR EXPIRY
+        const expiresAt = now + 365*24*60*60*1000;
         await DB.prepare(`INSERT INTO pins (code, subject, created_at, expires_at) VALUES (?,?,?,?)`).bind(code, b.subject || "ALL", now, expiresAt).run();
         return json({ok:true, pin:code, expires_at: expiresAt});
       }
@@ -165,7 +165,6 @@ function shuffleOpts(opts, ansIdx, seed){
   return { opts: arr.map(x=>x.t), ans: newAns };
 }
 function mk(q, opts, exp){ const sh=shuffleOpts(opts,0, Math.floor(Math.random()*10000)); return {q:q, opts:sh.opts, ans:sh.ans, num:0, diff:"Hardest", explain:exp, generated:true}; }
-// ===== HARDEST BANKS =====
 const BANK = {
 "English Language":[
 {q:"Choose the option nearest in meaning to the word in CAPITALS: The principal's decision was ARBITRARY.", o:["Based on personal whim, not on reason","Very strict and harsh","Made after long consultation","Backed by the constitution"], a:0, e:"Arbitrary = based on random choice / personal whim, not on any system or reason. Trap: strict is not the same."},
@@ -277,7 +276,6 @@ function genHardMath(i){
   } else if(type===2){
     let n=2+Math.floor(rnd(i+2)*4);
     q="Simplify: √( "+(n*n*3)+" ) - √( "+(n*n)+" ) + √(12). Leave in surd form.";
-    let ansVal = (n-1);
     let coeff=n+2;
     exp="√("+(n*n*3)+") = "+n+"√3, √(12) = 2√3, √("+(n*n)+") = "+n+". So "+n+"√3 + 2√3 - "+n+" = "+coeff+"√3 - "+n+".";
     opts=[coeff+"√3 - "+n, coeff+"√3 + "+n, (coeff-1)+"√3 - "+n, coeff+"√3"];
