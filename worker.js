@@ -1,3 +1,4 @@
+// quizora connected to github - test build
 export default {
   async fetch(request, env) {
     const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QUIZORA Premium</title><style>
