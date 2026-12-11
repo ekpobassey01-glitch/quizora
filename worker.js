@@ -7,13 +7,17 @@ export default {
       const json = (o, s=200) => new Response(JSON.stringify(o), {status:s, headers:{"Content-Type":"application/json", "Access-Control-Allow-Origin":"*"}});
       if (request.method === "OPTIONS") return new Response(null, {headers:{"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET,POST,OPTIONS","Access-Control-Allow-Headers":"Content-Type"}});
       if (!DB) return json({ok:false, error:"D1 DB binding missing - check wrangler.toml"}, 500);
-      await DB.prepare(`CREATE TABLE IF NOT EXISTS pins (code TEXT PRIMARY KEY, subject TEXT, used INTEGER DEFAULT 0, bound_device TEXT, created_at INTEGER)`).run();
+      await DB.prepare(`CREATE TABLE IF NOT EXISTS pins (code TEXT PRIMARY KEY, subject TEXT, used INTEGER DEFAULT 0, bound_device TEXT, created_at INTEGER, expires_at INTEGER)`).run();
+      // Fix old PINs created before expiry existed: expiry = created + 1 year
+      await DB.prepare(`UPDATE pins SET expires_at = created_at + 31536000000 WHERE expires_at IS NULL`).run();
       if (path === "/api/generate-pin" && request.method === "POST") {
         const b = await request.json().catch(()=>({}));
         if (b.admin !== env.ADMIN_PIN) return json({ok:false, error:"wrong admin"}, 403);
         const code = "QZ-" + Math.random().toString(36).slice(2,7).toUpperCase();
-        await DB.prepare(`INSERT INTO pins (code, subject, created_at) VALUES (?,?,?)`).bind(code, b.subject || "ALL", Date.now()).run();
-        return json({ok:true, pin:code});
+        const now = Date.now();
+        const expiresAt = now + 365*24*60*60*1000; // 1 YEAR EXPIRY
+        await DB.prepare(`INSERT INTO pins (code, subject, created_at, expires_at) VALUES (?,?,?,?)`).bind(code, b.subject || "ALL", now, expiresAt).run();
+        return json({ok:true, pin:code, expires_at: expiresAt});
       }
       if (path === "/api/list-pins") {
         const {results} = await DB.prepare(`SELECT * FROM pins ORDER BY created_at DESC LIMIT 100`).all();
@@ -23,6 +27,8 @@ export default {
         const b = await request.json().catch(()=>({}));
         const row = await DB.prepare(`SELECT * FROM pins WHERE code=?`).bind(b.pin).first();
         if (!row) return json({ok:false, error:"Invalid PIN"});
+        const exp = row.expires_at || (row.created_at + 31536000000);
+        if (Date.now() > exp) return json({ok:false, error:"PIN expired - please buy a new PIN"});
         if (row.used && row.bound_device !== b.deviceId) return json({ok:false, error:"PIN already used on another device"});
         if (!row.used) await DB.prepare(`UPDATE pins SET used=1, bound_device=? WHERE code=?`).bind(b.deviceId, b.pin).run();
         return json({ok:true, subject:row.subject});
@@ -31,6 +37,8 @@ export default {
         const b = await request.json().catch(()=>({}));
         const row = await DB.prepare(`SELECT * FROM pins WHERE code=?`).bind(b.pin).first();
         if (!row) return json({ok:false, error:"Invalid PIN"});
+        const exp2 = row.expires_at || (row.created_at + 31536000000);
+        if (Date.now() > exp2) return json({ok:false, error:"PIN expired - please buy a new PIN"});
         if (row.used && row.bound_device !== b.deviceId) return json({ok:false, error:"PIN bound to another device"});
         return json({ok:true, subject:row.subject});
       }
@@ -130,8 +138,8 @@ textarea{min-height:80px}
 <div id="aq" class="card atab active"><h3>Questions - <span id="adminBody">JAMB</span> / <span id="adminSub">Mathematics</span> - <span id="qCount">Loading...</span></h3><p id="loadStatus" style="font-size:12px;color:#ffde59">Loading...</p><p id="lastQInfo" style="font-size:12px;color:#22f5a3"></p><div class="layout"><div class="maincol"><p style="font-size:12px;color:#22f5a3">ADMIN ONLY: Correct option is ticked here. NECO / Cambridge = 🔥 HARDEST MODE.</p><select id="abody" onchange="adminBodyChange()"><option>JAMB</option><option>WAEC</option><option>NECO</option><option>Cambridge</option></select><select id="asub" onchange="adminSubChange()"></select><button class="btn btn-d side-toggle" onclick="toggleSide('adminSide')">☰ Show Question Cells</button><div style="display:flex;gap:6px"><input id="aqnum" type="number" placeholder="Question No - e.g. 847"><button class="btn btn-p" onclick="jumpToQ()">Go</button></div><textarea id="aqtext" rows="3" placeholder="Question"></textarea><input id="aa" placeholder="Option A"><input id="ab" placeholder="Option B"><input id="ac" placeholder="Option C"><input id="ad" placeholder="Option D"><select id="acorr"><option value="0">Correct: A</option><option value="1">Correct: B</option><option value="2">Correct: C</option><option value="3">Correct: D</option></select><select id="adiff"><option>Hardest</option><option>Hard</option></select><textarea id="aexplain" rows="2" placeholder="Explain / Solution - shown to student ONLY after submit or in Study Mode"></textarea><button class="btn btn-p" style="width:100%;margin-top:8px" onclick="addQ()">Save Question</button><p id="aqmsg"></p><div class="card" style="margin:12px 0"><h4>Preview - Admin Only - Correct Ticked ✓</h4><div id="qPreview"></div><button class="btn btn-d" onclick="editQ()">Edit This</button> <button class="btn btn-d" onclick="delQ()">Delete</button></div><hr><h4>Load Real Questions</h4><button class="btn btn-g" style="width:100%" onclick="loadAllForBody(document.getElementById('abody').value)">Check Counts for This Body</button><p id="loadAllMsg"></p><button class="btn btn-d" style="width:100%;margin-top:6px" onclick="loadFromGitHub(document.getElementById('abody').value, document.getElementById('asub').value)">Reload This Subject</button><hr><button class="btn btn-g" onclick="gen1000ForCurrent()">Generate 1000 HARDEST for NECO / Cambridge</button><p id="genMsg"></p></div><div id="adminSide" class="sidecol"><h4>📋 Questions</h4><p style="font-size:12px">Tap a cell → shows that question on the left. Side stays where it is.</p><div class="pagebar"><button class="btn btn-d" onclick="adminPageNav('prev')">◀</button><span id="adminPageInfo" class="pill">Page 1</span><button class="btn btn-d" onclick="adminPageNav('next')">▶</button></div><div style="display:flex;gap:4px"><button class="btn btn-d" onclick="adminPageNav('first')">⏮ First</button><button class="btn btn-g" style="flex:1" onclick="adminPageNav('last')">Last ⏭</button></div><div id="adminGrid" class="acellgrid"></div><p id="adminPageInfo2" style="font-size:11px"></p><button class="btn btn-d side-toggle" style="width:100%" onclick="toggleSide('adminSide')">Close ✕</button></div></div></div>
 <div id="as" class="card atab"><h3>Subjects - <span id="subBodyLabel">JAMB</span></h3><div id="subList"></div></div>
 <div id="ar" class="card atab"><h3>Results (<span id="resCount">0</span>)</h3><div id="allResults"></div><h3>Leaderboard Top 20</h3><div id="leaderboard"></div><button class="btn btn-d" onclick="clearResults()">Clear Results</button></div>
-<div id="ap" class="card atab"><h3>Premium IDs (Local)</h3><input id="premName" placeholder="Student Name"><button class="btn btn-g" onclick="genPrem()">Generate Local ID</button><div id="premList"></div><hr><h4>NEW D1 PINs - Use This</h4><p style="font-size:12px">Enter ADMIN_PIN to generate D1 PIN. 1 PIN = 1 Student = 1 Device.</p><input id="adminPinInput" placeholder="ADMIN_PIN"><select id="pinSubject"><option>ALL</option><option>Mathematics</option><option>English Language</option><option>Physics</option></select><button class="btn btn-p" onclick="genD1Pin()">Generate D1 PIN</button><p id="d1PinResult" style="color:#22f5a3;font-weight:800"></p><button class="btn btn-d" onclick="loadD1Pins()">Refresh D1 PIN List</button><div id="d1PinList"></div></div>
-<div id="asec" class="card atab"><h3>Security</h3><p>Device ID: <b id="devIdShow"></b></p><p>Premium locked to 1 device. D1 PINs locked to 1 device on first use.</p></div></div>
+<div id="ap" class="card atab"><h3>Premium IDs (Local)</h3><input id="premName" placeholder="Student Name"><button class="btn btn-g" onclick="genPrem()">Generate Local ID</button><div id="premList"></div><hr><h4>NEW D1 PINs - Use This</h4><p style="font-size:12px">Enter ADMIN_PIN to generate D1 PIN. 1 PIN = 1 Student = 1 Device = 1 Year.</p><input id="adminPinInput" placeholder="ADMIN_PIN"><select id="pinSubject"><option>ALL</option><option>Mathematics</option><option>English Language</option><option>Physics</option></select><button class="btn btn-p" onclick="genD1Pin()">Generate D1 PIN</button><p id="d1PinResult" style="color:#22f5a3;font-weight:800"></p><button class="btn btn-d" onclick="loadD1Pins()">Refresh D1 PIN List</button><div id="d1PinList"></div></div>
+<div id="asec" class="card atab"><h3>Security</h3><p>Device ID: <b id="devIdShow"></b></p><p>Premium locked to 1 device. D1 PINs locked to 1 device on first use. D1 PINs expire after 1 year.</p></div></div>
 <div id="student" class="mtab"><div class="card" style="max-width:520px;margin:12px auto"><h2>Student Exam / Study</h2><input id="st-name" placeholder="Full Name"><input id="st-phone" placeholder="Phone / WhatsApp"><select id="sbody" onchange="renderLB();updateStudentCount()"><option>JAMB</option><option>WAEC</option><option>NECO</option><option>Cambridge</option></select><select id="ssub" onchange="updateStudentCount()"></select><label style="font-size:12px">Set Your Time:</label><select id="sdur"><option value="0">♾️ Unlimited - STUDY MODE (Answer + Solution shown at once)</option><option value="20">20 mins - EXAM MODE</option><option value="30">30 mins - EXAM MODE</option><option value="45">45 mins - EXAM MODE</option><option value="60">60 mins - EXAM MODE</option><option value="90">90 mins - EXAM MODE</option><option value="120">120 mins - EXAM MODE</option></select><p style="font-size:12px">EXAM MODE: No correct shown until you Submit. STUDY MODE (Unlimited): Correct + Explain shown immediately.</p><p id="studentQCount" style="font-size:12px"></p><div class="card"><h4>Premium Access</h4><p style="font-size:12px">Premium unlocks Q1 to Infinity. Tap below to see payment details (not shown on Home).</p><button class="btn btn-d" style="width:100%" onclick="document.getElementById('payBox').style.display=document.getElementById('payBox').style.display=='none'?'block':'none'">Show Premium Payment Details</button><div id="payBox" style="display:none;margin-top:10px;background:#0c132b;border:1px solid #22305e;border-radius:12px;padding:12px"><p style="font-size:13px">Premium ₦2000/year<br>Opay: <b style="color:#22f5a3">8147699555</b> Ekpo Bassey<br>WhatsApp 08147699555 for proof. Admin will send you a device-locked PIN.</p><button class="btn btn-d" style="width:100%" onclick="window.open('https://wa.me/2348147699555?text=QUIZORA%20premium','_blank')">Chat WhatsApp for Premium</button></div><input id="prem-id" placeholder="Enter Premium PIN e.g. QZ-XXXXX" style="margin-top:10px"><button class="btn btn-g" style="width:100%" onclick="activatePremD1()">Activate Premium PIN (D1)</button><p id="premStatus"></p><p style="font-size:12px">Or old local ID: <button class="btn btn-d" onclick="activatePrem()">Activate Local ID</button></p></div><button class="btn btn-p" style="width:100%;margin-top:8px" onclick="startExam()">Start Exam / Study</button><h3>Leaderboard</h3><div id="lbStudent"></div></div></div>
 <div id="exam-nav" style="display:none"><div id="overlay" class="overlay" onclick="closeSides()"></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px"><span id="prog"></span><span id="freeBadge" class="pill"></span><span id="timer" class="timer green">0:00</span><button class="btn btn-p side-toggle" onclick="toggleSide('examSide')">☰ Questions</button></div><div id="modeBadge" class="pill"></div><div id="flashMsg" class="flash" style="display:none">TIME ALMOST UP!</div><div class="layout"><div class="maincol"><div id="qarea"></div><div id="studyExplain"></div><div style="display:flex;gap:6px;margin-top:10px"><button class="btn btn-d" onclick="prevExam()">◀ Prev</button><button class="btn btn-d" onclick="skipQ()">Skip</button><button class="btn btn-p" style="flex:1" onclick="nextExam()">Next ▶</button></div><button class="btn btn-g" style="width:100%;margin-top:12px" onclick="submitExam()">Submit Exam</button></div><div id="examSide" class="sidecol"><h4>📋 Questions</h4><div class="legend"><span><span class="dot" style="background:#22f5a3"></span> Answered</span><span><span class="dot" style="background:#ff4d6d"></span> Skipped</span><span><span class="dot" style="background:#fff"></span> Not yet</span><span><span class="dot" style="background:#6c5cff"></span> Current</span></div><p style="font-size:12px">Side panel scrolls on its own. Tap a cell → question changes on the left, side stays put.</p><div id="qgrid" class="qgrid"></div><button class="btn btn-d side-toggle" style="width:100%;margin-top:10px" onclick="toggleSide('examSide')">Close ✕</button></div></div></div></div>
 <div id="result-box" class="card" style="display:none"></div>
@@ -255,49 +263,48 @@ function genHardMath(i){
   let b = 3 + Math.floor(rnd(i*5+2)*9);
   let c = 2 + Math.floor(rnd(i*7+3)*6);
   let q="", exp="", opts=[];
-  if(type===0){ // quadratic x^2 - (a+b)x + ab
+  if(type===0){
     let r1=a, r2=b; let sum=r1+r2, prod=r1*r2;
     q="Solve: x² - "+sum+"x + "+prod+" = 0. What are the roots?";
     exp="Factor: (x - "+r1+")(x - "+r2+") = 0 -> x = "+r1+" or "+r2+". Check: sum = "+sum+", product = "+prod+".";
     opts=["x = "+r1+" or "+r2, "x = "+(r1+1)+" or "+r2, "x = "+r1+" or "+(r2+1), "x = -"+r1+" or -"+r2];
-  } else if(type===1){ // log
+  } else if(type===1){
     let p=2+Math.floor(rnd(i+5)*3); let v=Math.pow(2,p);
     q="Evaluate: log₂ "+v+" + log₂ 4 - log₂ 2. (log base 2)";
     let ans=p+2-1;
     exp="log₂ "+v+" = "+p+" (since 2^"+p+" = "+v+"). So "+p+" + 2 - 1 = "+ans+". Trap: adding logs is not multiplying.";
     opts=[String(ans), String(ans+1), String(ans+2), String(p)];
-  } else if(type===2){ // indices / surd
+  } else if(type===2){
     let n=2+Math.floor(rnd(i+2)*4);
     q="Simplify: √( "+(n*n*3)+" ) - √( "+(n*n)+" ) + √(12). Leave in surd form.";
     let ansVal = (n-1);
-    // sqrt(n^2*3)= n√3, sqrt(n^2)=n, sqrt12=2√3 => (n+2)√3 - n
     let coeff=n+2;
     exp="√("+(n*n*3)+") = "+n+"√3, √(12) = 2√3, √("+(n*n)+") = "+n+". So "+n+"√3 + 2√3 - "+n+" = "+coeff+"√3 - "+n+".";
     opts=[coeff+"√3 - "+n, coeff+"√3 + "+n, (coeff-1)+"√3 - "+n, coeff+"√3"];
-  } else if(type===3){ // simultaneous
+  } else if(type===3){
     let x0=2+Math.floor(rnd(i+4)*5); let y0=1+Math.floor(rnd(i+9)*5);
     let A1=2, B1=3, C1=2*x0+3*y0; let A2=3, B2=-1, C2=3*x0 - y0;
     q="Solve simultaneously: "+A1+"x + "+B1+"y = "+C1+" and "+A2+"x - y = "+C2+". What is x + y?";
     let ans=x0+y0;
     exp="From 2nd: y = "+A2+"x - "+C2+". Substitute: "+A1+"x + "+B1+"("+A2+"x - "+C2+") = "+C1+" -> x = "+x0+", y = "+y0+". So x+y = "+ans+".";
     opts=[String(ans), String(ans+1), String(ans-2), String(x0)];
-  } else if(type===4){ // trig
+  } else if(type===4){
     q="Evaluate: sin 60° × cos 30° + cos 60° × sin 30°. (Exact value)";
     exp="sin60 = √3/2, cos30 = √3/2, cos60 = 1/2, sin30 = 1/2. So (√3/2)(√3/2) + (1/2)(1/2) = 3/4 + 1/4 = 1. This is sin(60+30)=sin90=1.";
     opts=["1", "√3/2", "1/2", "0"];
-  } else if(type===5){ // probability 2 dice
+  } else if(type===5){
     let need = 7 + Math.floor(rnd(i+3)*3);
     q="Two fair dice are thrown. What is the probability that the sum is "+need+"?";
     let ways = need<=7 ? need-1 : 13-need;
     exp="Total outcomes = 36. Ways to get "+need+": "+ways+" pairs. P = "+ways+"/36 = "+(ways/36).toFixed(3)+". Trap: 1/6 is only for sum 7.";
     opts=[ways+"/36", "1/6", "1/12", "1/36"];
-  } else if(type===6){ // AP
+  } else if(type===6){
     let a0=3+Math.floor(rnd(i+1)*5); let d=3+Math.floor(rnd(i+2)*4); let n=8+Math.floor(rnd(i+3)*5);
     let ans=a0+(n-1)*d;
     q="Find the "+n+"th term of the AP: "+a0+", "+(a0+d)+", "+(a0+2*d)+", ...";
     exp="a="+a0+", d="+d+", Tn = a+(n-1)d = "+a0+" + "+(n-1)+" x "+d+" = "+ans+". Trap: using n x d = "+(n*d)+".";
     opts=[String(ans), String(ans+d), String(ans-d), String(n*d)];
-  } else { // percentage + profit trap
+  } else {
     let cp=400+Math.floor(rnd(i+7)*600); let pct=15+Math.floor(rnd(i+11)*20);
     let profit=Math.round(cp*pct/100); let sp=cp+profit;
     q="A trader buys an item for ₦"+cp+" and sells at "+pct+"% profit ON COST. He then gives 10% discount on selling price. What is his final selling price?";
@@ -464,8 +471,8 @@ function renderAdminGrid(){const list=DB[curBody][curSub]||[]; const el=document
 function addQ(){ if(!isAdmin()) return; let b=document.getElementById('abody').value, s=document.getElementById('asub').value, num=parseInt(document.getElementById('aqnum').value)||1, q=document.getElementById('aqtext').value, a=document.getElementById('aa').value, bb=document.getElementById('ab').value, c=document.getElementById('ac').value, d=document.getElementById('ad').value, corr=parseInt(document.getElementById('acorr').value), diff=document.getElementById('adiff').value, exp=document.getElementById('aexplain').value; if(!q){alert('Enter Q');return} let obj={q:q,opts:[a,bb,c,d],ans:corr,num:num,diff:diff,explain:exp}; let list=DB[b][s]; if(!list.length) list=DB[b][s]=[]; let idx=list.findIndex(x=>x.num==num); if(idx>=0) list[idx]=obj; else list.push(obj); list.sort((x,y)=>x.num-y.num); document.getElementById('aqmsg').innerText='Saved Q'+num+' '+b+'/'+s; curBody=b; curSub=s; curQIndex=list.findIndex(x=>x.num==num); adminPage=Math.ceil((curQIndex+1)/PAGE_SIZE); renderQPreview(); renderAdminGrid(); updateCounts(); ['aqtext','aa','ab','ac','ad','aexplain'].forEach(id=>document.getElementById(id).value='');}
 function editQ(){ if(!isAdmin()) return; let q=DB[curBody][curSub][curQIndex]; if(!q) return; document.getElementById('aqtext').value=q.q; document.getElementById('aa').value=q.opts[0]; document.getElementById('ab').value=q.opts[1]; document.getElementById('ac').value=q.opts[2]; document.getElementById('ad').value=q.opts[3]; document.getElementById('acorr').value=q.ans; document.getElementById('aqnum').value=q.num||curQIndex+1; document.getElementById('aexplain').value=q.explain||'';}
 function delQ(){ if(!isAdmin()) return; if(!confirm('Delete?')) return; DB[curBody][curSub].splice(curQIndex,1); if(curQIndex>=DB[curBody][curSub].length) curQIndex=DB[curBody][curSub].length-1; renderQPreview(); renderAdminGrid(); updateCounts();}
-async function genD1Pin(){const admin=document.getElementById('adminPinInput').value.trim(); const subject=document.getElementById('pinSubject').value; const r=await fetch('/api/generate-pin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({admin,subject})}); const j=await r.json(); if(j.ok){document.getElementById('d1PinResult').innerText='NEW PIN: '+j.pin+' - Give this ONE PIN to ONE student only!'; loadD1Pins();} else document.getElementById('d1PinResult').innerText='Error: '+j.error;}
-async function loadD1Pins(){const r=await fetch('/api/list-pins'); const j=await r.json(); const el=document.getElementById('d1PinList'); if(!el) return; if(!j.ok){el.innerHTML='Error: '+j.error; return;} el.innerHTML=j.pins.map(p=>'<div class="pill" style="display:block;padding:8px;margin:4px 0"><b>'+p.code+'</b> | '+p.subject+' | '+(p.used?'USED - Dev: '+p.bound_device:'NOT USED')+'</div>').join('')||'No PINs yet';}
+async function genD1Pin(){const admin=document.getElementById('adminPinInput').value.trim(); const subject=document.getElementById('pinSubject').value; const r=await fetch('/api/generate-pin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({admin,subject})}); const j=await r.json(); if(j.ok){ const expD = j.expires_at ? new Date(j.expires_at).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) : ''; document.getElementById('d1PinResult').innerText='NEW PIN: '+j.pin+' - Expires: '+expD+' - Give this ONE PIN to ONE student only!'; loadD1Pins();} else document.getElementById('d1PinResult').innerText='Error: '+j.error;}
+async function loadD1Pins(){const r=await fetch('/api/list-pins'); const j=await r.json(); const el=document.getElementById('d1PinList'); if(!el) return; if(!j.ok){el.innerHTML='Error: '+j.error; return;} el.innerHTML=j.pins.map(p=>{ const exp = p.expires_at || (p.created_at + 31536000000); const d = new Date(exp).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}); const isExp = Date.now() > exp; return '<div class="pill" style="display:block;padding:8px;margin:4px 0"><b>'+p.code+'</b> | '+p.subject+' | '+(p.used?'USED - Dev: '+p.bound_device:'NOT USED')+' | Expires: '+d+(isExp?' ⚠️ EXPIRED':'')+'</div>'; }).join('')||'No PINs yet';}
 async function activatePremD1(){const pin=document.getElementById('prem-id').value.trim().toUpperCase(); if(!pin){document.getElementById('premStatus').innerText='Enter PIN'; return;} const r=await fetch('/api/bind-pin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin,deviceId:devId})}); const j=await r.json(); if(!j.ok){document.getElementById('premStatus').innerText='❌ '+j.error; return;} localStorage.setItem(LS_PREM_ACT,JSON.stringify({id:pin,device:devId})); document.getElementById('premStatus').innerText='✅ Premium active! PIN locked to this device.';}
 function genPrem(){let name=document.getElementById('premName').value||'Student'; let id='QUIZORA-'+Math.random().toString(36).slice(2,7).toUpperCase()+'-'+Date.now().toString().slice(-5); let list=JSON.parse(localStorage.getItem(LS_PREM)||'[]'); list.push({id:id,name:name,created:new Date().toLocaleString(),expiry:new Date(Date.now()+365*24*60*60*1000).toLocaleDateString(),device:null}); localStorage.setItem(LS_PREM,JSON.stringify(list)); document.getElementById('premName').value=''; renderPrem();}
 function renderPrem(){let list=JSON.parse(localStorage.getItem(LS_PREM)||'[]'); const el=document.getElementById('premList'); if(el) el.innerHTML=list.map(x=>'<div class="pill" style="display:block;padding:8px;margin:4px 0"><b>'+x.id+'</b><br>'+x.name+' | Exp:'+x.expiry+' | Dev:'+(x.device||'Not bound')+' <button onclick="delPrem(\\''+x.id+'\\')">Del</button></div>').join('')||'No IDs';}
