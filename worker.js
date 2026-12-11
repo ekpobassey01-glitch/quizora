@@ -82,13 +82,12 @@ textarea{min-height:80px}
   .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:none}
   .overlay.show{display:block}
 }
-/* ===== NEW BEAUTIFUL FRONT PAGE ===== */
 .hero-wrap{width:100%;max-width:560px}
 .hero{position:relative;overflow:hidden;border-radius:24px;padding:28px 22px 22px;background:radial-gradient(600px 300px at 20% 0%, rgba(108,92,255,.55), transparent 60%),radial-gradient(500px 260px at 90% 20%, rgba(34,245,163,.45), transparent 60%),linear-gradient(160deg,#12122b 0%,#0a0f1e 55%,#071a16 100%);border:1px solid #2a3560;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .hero-badge{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(34,245,163,.15);border:1px solid rgba(34,245,163,.4);color:#22f5a3;font-size:12px;font-weight:800;letter-spacing:1px}
 .hero-logo{margin:14px 0 4px;line-height:.85}
 .hero-logo span{display:block}
-.hero-quizora{font-size:64px;font-weight:950;letter-spacing:-2px;background:linear-gradient(90deg,#fff 0%,#c4b5fd 35%,#a78bfa 55%,#22f5a3 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 40px rgba(167,139,250,.25)}
+.hero-quizora{font-size:64px;font-weight:950;letter-spacing:-2px;background:linear-gradient(90deg,#fff 0%,#c4b5fd 35%,#a78bfa 55%,#22f5a3 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .hero-cbt{font-size:30px;font-weight:900;letter-spacing:8px;color:#fff;margin-top:6px}
 .hero-cbt em{font-style:normal;color:#22f5a3}
 .hero-sub{color:#cbd5e1;font-size:15px;line-height:1.5;margin:12px 0 16px}
@@ -111,24 +110,24 @@ textarea{min-height:80px}
 <div id="adminBanner" class="adminbar">🔐 ADMIN PREVIEW - You are viewing as Student. <button class="btn btn-g" style="padding:6px 12px" onclick="backToAdmin()">⬅ Back to Admin</button> <button class="btn btn-d" style="padding:6px 12px" onclick="adminLogout()">Logout Admin</button></div>
 <div id="home" class="mtab active"><div class="center"><div class="hero-wrap">
 <div class="hero">
-<span class="hero-badge">✦ PREMIUM CBT • JAMB • WAEC • NECO • CAMBRIDGE</span>
+<span class="hero-badge">✦ PREMIUM CBT • JAMB • WAEC • NECO • CAMBRIDGE • HARDEST MODE</span>
 <div class="hero-logo"><span class="hero-quizora">QUIZORA</span><span class="hero-cbt">CBT <em>APP</em></span></div>
-<p class="hero-sub">Practice like the real exam. Real past questions, instant solutions, smart timer and study mode — built to make you pass in one sitting.</p>
+<p class="hero-sub">Practice like the real exam — but harder. Multi-step calculations, trap options, and full worked solutions. Built to make you pass in one sitting.</p>
 <div class="hero-stats"><div class="stat"><b>17</b><span>Subjects</span></div><div class="stat"><b>4</b><span>Exam Bodies</span></div><div class="stat"><b>50k+</b><span>Questions</span></div></div>
 <div class="hero-cta"><button class="btn btn-p" onclick="go('student')">🚀 Enter as Student →</button><button class="btn btn-g" onclick="go('student');document.getElementById('sdur').value='0'">📖 Start Free Study — Unlimited</button><button class="btn btn-d" onclick="go('admin-auth')">🔐 Enter as Admin</button></div>
 <div class="hero-subjects"><span>📐 Mathematics</span><span>📖 English</span><span>⚡ Physics</span><span>🧪 Chemistry</span><span>🧬 Biology</span><span>📈 Economics</span><span>🌍 Geography</span><span>💻 Computer</span><span>+ 9 more</span></div>
 </div>
 <div class="feature-grid">
-<div class="feature"><b>⏱️ Real Exam Timer</b><p>Set your time. Green → Yellow → Red + beep when time is almost up. Just like JAMB hall.</p></div>
-<div class="feature"><b>📖 Study Mode</b><p>Pick Unlimited. See correct + full solution at once with calculations and formulas.</p></div>
-<div class="feature"><b>🎯 Free Q1-20</b><p>Try Q1-20 free, unlimited times. Unlock Q1 to Infinity with Premium.</p></div>
+<div class="feature"><b>🔥 Hardest Mode</b><p>NECO / Cambridge are now extremely tough — quadratics, logs, 2-step physics, trap distractors.</p></div>
+<div class="feature"><b>📖 Study Mode</b><p>Pick Unlimited. See correct + full step-by-step solution at once.</p></div>
+<div class="feature"><b>🎯 Free Q1-20</b><p>Try Q1-20 free. Unlock Q1 to Infinity with Premium.</p></div>
 <div class="feature"><b>🏆 Leaderboard</b><p>Compete with other candidates. See your rank after every test.</p></div>
 </div>
-<div class="how"><b>How it works</b><ol><li>Enter as Student → Pick Body + Subject</li><li>Choose Exam Mode (timed) or Study Mode (Unlimited)</li><li>Answer, Submit, Review correct + solution</li></ol><p style="font-size:11px;color:#64748b;margin:8px 0 0">No account details are shown here. Payment is only inside the Student Premium section.</p></div>
+<div class="how"><b>How it works</b><ol><li>Enter as Student → Pick Body + Subject</li><li>Choose Exam Mode (timed) or Study Mode (Unlimited)</li><li>Answer, Submit, Review correct + full working</li></ol><p style="font-size:11px;color:#64748b;margin:8px 0 0">No account details are shown here. Payment is only inside the Student Premium section.</p></div>
 </div></div></div>
 <div id="admin-auth" class="mtab"><div class="center"><div class="card" style="max-width:420px;width:92%"><h2 id="auth-title">Admin Login</h2><div id="setup-box" style="display:none"><input id="new-pass" type="password" placeholder="Create password min 6"><input id="new-pass2" type="password" placeholder="Confirm"><button class="btn btn-g" style="width:100%;margin-top:8px" onclick="createAdminPass()">Create & Save</button></div><div id="login-box"><input id="admin-pass" type="password" placeholder="Your password"><button class="btn btn-p" style="width:100%;margin-top:8px" onclick="adminLogin()">Login</button><button class="btn btn-d" style="width:100%;margin-top:6px" onclick="resetAdmin()">Reset</button></div><p id="auth-msg" style="color:#ff6b8a"></p></div></div></div>
 <div id="admin" class="mtab"><div class="card"><button class="btn btn-p" onclick="openATab('aq')">Questions</button> <button class="btn btn-d" onclick="openATab('as')">Subjects</button> <button class="btn btn-d" onclick="openATab('ar')">Results/Leaderboard</button> <button class="btn btn-d" onclick="openATab('ap')">Premium IDs</button> <button class="btn btn-d" onclick="openATab('asec')">Security</button> <span id="adminInfo" class="pill"></span><br><br><button class="btn btn-g" onclick="adminPreviewStudent()">👁 Preview as Student</button> <button class="btn btn-d" onclick="adminLogout()">Logout</button></div>
-<div id="aq" class="card atab active"><h3>Questions - <span id="adminBody">JAMB</span> / <span id="adminSub">Mathematics</span> - <span id="qCount">Loading...</span></h3><p id="loadStatus" style="font-size:12px;color:#ffde59">Loading...</p><p id="lastQInfo" style="font-size:12px;color:#22f5a3"></p><div class="layout"><div class="maincol"><p style="font-size:12px;color:#22f5a3">ADMIN ONLY: Correct option is ticked here.</p><select id="abody" onchange="adminBodyChange()"><option>JAMB</option><option>WAEC</option><option>NECO</option><option>Cambridge</option></select><select id="asub" onchange="adminSubChange()"></select><button class="btn btn-d side-toggle" onclick="toggleSide('adminSide')">☰ Show Question Cells</button><div style="display:flex;gap:6px"><input id="aqnum" type="number" placeholder="Question No - e.g. 847"><button class="btn btn-p" onclick="jumpToQ()">Go</button></div><textarea id="aqtext" rows="3" placeholder="Question"></textarea><input id="aa" placeholder="Option A"><input id="ab" placeholder="Option B"><input id="ac" placeholder="Option C"><input id="ad" placeholder="Option D"><select id="acorr"><option value="0">Correct: A</option><option value="1">Correct: B</option><option value="2">Correct: C</option><option value="3">Correct: D</option></select><select id="adiff"><option>Hard</option><option>Hardest</option></select><textarea id="aexplain" rows="2" placeholder="Explain / Solution - shown to student ONLY after submit or in Study Mode"></textarea><button class="btn btn-p" style="width:100%;margin-top:8px" onclick="addQ()">Save Question</button><p id="aqmsg"></p><div class="card" style="margin:12px 0"><h4>Preview - Admin Only - Correct Ticked ✓</h4><div id="qPreview"></div><button class="btn btn-d" onclick="editQ()">Edit This</button> <button class="btn btn-d" onclick="delQ()">Delete</button></div><hr><h4>Load Real Questions from GitHub</h4><button class="btn btn-g" style="width:100%" onclick="loadAllForBody(document.getElementById('abody').value)">Check Counts for This Body</button><p id="loadAllMsg"></p><button class="btn btn-d" style="width:100%;margin-top:6px" onclick="loadFromGitHub(document.getElementById('abody').value, document.getElementById('asub').value)">Reload This Subject</button><hr><button class="btn btn-g" onclick="gen1000ForCurrent()">Generate 1000 for NECO / Cambridge</button><p id="genMsg"></p></div><div id="adminSide" class="sidecol"><h4>📋 Questions</h4><p style="font-size:12px">Tap a cell → shows that question on the left. Side stays where it is.</p><div class="pagebar"><button class="btn btn-d" onclick="adminPageNav('prev')">◀</button><span id="adminPageInfo" class="pill">Page 1</span><button class="btn btn-d" onclick="adminPageNav('next')">▶</button></div><div style="display:flex;gap:4px"><button class="btn btn-d" onclick="adminPageNav('first')">⏮ First</button><button class="btn btn-g" style="flex:1" onclick="adminPageNav('last')">Last ⏭</button></div><div id="adminGrid" class="acellgrid"></div><p id="adminPageInfo2" style="font-size:11px"></p><button class="btn btn-d side-toggle" style="width:100%" onclick="toggleSide('adminSide')">Close ✕</button></div></div></div>
+<div id="aq" class="card atab active"><h3>Questions - <span id="adminBody">JAMB</span> / <span id="adminSub">Mathematics</span> - <span id="qCount">Loading...</span></h3><p id="loadStatus" style="font-size:12px;color:#ffde59">Loading...</p><p id="lastQInfo" style="font-size:12px;color:#22f5a3"></p><div class="layout"><div class="maincol"><p style="font-size:12px;color:#22f5a3">ADMIN ONLY: Correct option is ticked here. NECO / Cambridge = 🔥 HARDEST MODE.</p><select id="abody" onchange="adminBodyChange()"><option>JAMB</option><option>WAEC</option><option>NECO</option><option>Cambridge</option></select><select id="asub" onchange="adminSubChange()"></select><button class="btn btn-d side-toggle" onclick="toggleSide('adminSide')">☰ Show Question Cells</button><div style="display:flex;gap:6px"><input id="aqnum" type="number" placeholder="Question No - e.g. 847"><button class="btn btn-p" onclick="jumpToQ()">Go</button></div><textarea id="aqtext" rows="3" placeholder="Question"></textarea><input id="aa" placeholder="Option A"><input id="ab" placeholder="Option B"><input id="ac" placeholder="Option C"><input id="ad" placeholder="Option D"><select id="acorr"><option value="0">Correct: A</option><option value="1">Correct: B</option><option value="2">Correct: C</option><option value="3">Correct: D</option></select><select id="adiff"><option>Hardest</option><option>Hard</option></select><textarea id="aexplain" rows="2" placeholder="Explain / Solution - shown to student ONLY after submit or in Study Mode"></textarea><button class="btn btn-p" style="width:100%;margin-top:8px" onclick="addQ()">Save Question</button><p id="aqmsg"></p><div class="card" style="margin:12px 0"><h4>Preview - Admin Only - Correct Ticked ✓</h4><div id="qPreview"></div><button class="btn btn-d" onclick="editQ()">Edit This</button> <button class="btn btn-d" onclick="delQ()">Delete</button></div><hr><h4>Load Real Questions</h4><button class="btn btn-g" style="width:100%" onclick="loadAllForBody(document.getElementById('abody').value)">Check Counts for This Body</button><p id="loadAllMsg"></p><button class="btn btn-d" style="width:100%;margin-top:6px" onclick="loadFromGitHub(document.getElementById('abody').value, document.getElementById('asub').value)">Reload This Subject</button><hr><button class="btn btn-g" onclick="gen1000ForCurrent()">Generate 1000 HARDEST for NECO / Cambridge</button><p id="genMsg"></p></div><div id="adminSide" class="sidecol"><h4>📋 Questions</h4><p style="font-size:12px">Tap a cell → shows that question on the left. Side stays where it is.</p><div class="pagebar"><button class="btn btn-d" onclick="adminPageNav('prev')">◀</button><span id="adminPageInfo" class="pill">Page 1</span><button class="btn btn-d" onclick="adminPageNav('next')">▶</button></div><div style="display:flex;gap:4px"><button class="btn btn-d" onclick="adminPageNav('first')">⏮ First</button><button class="btn btn-g" style="flex:1" onclick="adminPageNav('last')">Last ⏭</button></div><div id="adminGrid" class="acellgrid"></div><p id="adminPageInfo2" style="font-size:11px"></p><button class="btn btn-d side-toggle" style="width:100%" onclick="toggleSide('adminSide')">Close ✕</button></div></div></div>
 <div id="as" class="card atab"><h3>Subjects - <span id="subBodyLabel">JAMB</span></h3><div id="subList"></div></div>
 <div id="ar" class="card atab"><h3>Results (<span id="resCount">0</span>)</h3><div id="allResults"></div><h3>Leaderboard Top 20</h3><div id="leaderboard"></div><button class="btn btn-d" onclick="clearResults()">Clear Results</button></div>
 <div id="ap" class="card atab"><h3>Premium IDs (Local)</h3><input id="premName" placeholder="Student Name"><button class="btn btn-g" onclick="genPrem()">Generate Local ID</button><div id="premList"></div><hr><h4>NEW D1 PINs - Use This</h4><p style="font-size:12px">Enter ADMIN_PIN to generate D1 PIN. 1 PIN = 1 Student = 1 Device.</p><input id="adminPinInput" placeholder="ADMIN_PIN"><select id="pinSubject"><option>ALL</option><option>Mathematics</option><option>English Language</option><option>Physics</option></select><button class="btn btn-p" onclick="genD1Pin()">Generate D1 PIN</button><p id="d1PinResult" style="color:#22f5a3;font-weight:800"></p><button class="btn btn-d" onclick="loadD1Pins()">Refresh D1 PIN List</button><div id="d1PinList"></div></div>
@@ -149,8 +148,215 @@ let sideScroll={admin:0, exam:0};
 function setStatus(t){ const el=document.getElementById('loadStatus'); if(el) el.innerText=t; }
 const GH_BASE = "https://raw.githubusercontent.com/ekpobassey01-glitch/quizora/refs/heads/main/Json/";
 const FILE_MAP = { "English Language": "English" };
-const TOPICS={"Mathematics":["Algebra","Geometry","Trigonometry","Statistics","Indices","Logarithms","Probability","Calculus","Mensuration","Number Theory"],"English Language":["Comprehension","Lexis","Grammar","Oral English","Summary","Antonyms","Synonyms","Punctuation","Concord","Tenses"],"Physics":["Mechanics","Waves","Optics","Electricity","Magnetism","Heat","Sound","Modern Physics","Motion","Energy"],"Chemistry":["Atomic Structure","Periodic Table","Acids & Bases","Organic Chemistry","Stoichiometry","Electrolysis","Chemical Bonding","Gases","Salts","Rates"],"Biology":["Cell Biology","Genetics","Ecology","Photosynthesis","Reproduction","Evolution","Nutrition","Respiration","Excretion","Classification"],"Economics":["Demand & Supply","Market Structure","National Income","Money & Banking","Inflation","Trade","Production","Population","Taxation","Development"],"Government":["Constitution","Democracy","Federalism","Political Parties","Elections","Judiciary","Legislature","Executive","Citizenship","Foreign Policy"],"CRS":["Old Testament","New Testament","Parables","Miracles","Prophets","Ten Commandments","Creation","Exodus","Teachings of Jesus","Early Church"],"Literature in English":["Poetry","Drama","Prose","Figures of Speech","Themes","Characterisation","Plot","Setting","African Literature","Shakespeare"],"Geography":["Map Reading","Climate","Rivers","Population","Agriculture","Urbanisation","Rocks","Weather","Soil","Transport"],"Commerce":["Trade","Banking","Insurance","Marketing","Warehousing","Transport","Communication","Business Law","Entrepreneurship","Co-operatives"],"Accounting":["Double Entry","Trial Balance","Final Accounts","Bank Reconciliation","Depreciation","Control Accounts","Partnership","Company Accounts","Costing","Budgeting"],"Agricultural Science":["Crop Production","Animal Husbandry","Soil Science","Farm Management","Pests & Diseases","Agricultural Economics","Irrigation","Forestry","Fisheries","Mechanisation"],"Further Mathematics":["Matrices","Vectors","Complex Numbers","Probability","Calculus","Trigonometry","Series","Statistics","Mechanics","Coordinate Geometry"],"Computer Studies":["Hardware","Software","Internet","Programming","Data","Networks","Security","Databases","Operating Systems","Logic"],"Marketing":["Product","Price","Promotion","Place","Consumer Behaviour","Market Research","Branding","Advertising","Sales","Distribution"],"Civic Education":["Citizenship","Human Rights","Rule of Law","Democracy","National Values","Leadership","Corruption","Drug Abuse","Traffic Rules","National Identity"]};
-function gen1000Questions(body, subject){const topics = TOPICS[subject] || ["Syllabus","Theory","Practice","Application","Analysis"]; const arr=[]; for(let i=1;i<=1000;i++){const t = topics[(i-1)%topics.length]; const variant = Math.floor((i-1)/topics.length)+1; arr.push({q:'['+body+'-'+subject+'] '+t+' - Q'+i+': Which is the correct answer for '+t.toLowerCase()+' topic '+variant+', question '+i+'?',opts:['Correct principle of '+t+' ('+i+'A)','Common mistake in '+t+' ('+i+'B)','Opposite of '+t+' rule ('+i+'C)','Unrelated concept ('+i+'D)'],ans:i%4,num:i,diff:'Hard',generated:true,explain:'Correct is A principle of '+t+'.'});} return arr;}
+function rnd(seed){ let x=(seed*9301+49297)%233280; return x/233280; }
+function shuffleOpts(opts, ansIdx, seed){
+  let arr = opts.map((t,idx)=>({t, isAns: idx===ansIdx}));
+  let s = seed*7+13;
+  for(let k=arr.length-1;k>0;k--){ s=(s*9301+49297)%233280; let j=Math.floor((s/233280)*(k+1)); let tmp=arr[k]; arr[k]=arr[j]; arr[j]=tmp; }
+  let newAns = arr.findIndex(x=>x.isAns);
+  return { opts: arr.map(x=>x.t), ans: newAns };
+}
+function mk(q, opts, exp){ const sh=shuffleOpts(opts,0, Math.floor(Math.random()*10000)); return {q:q, opts:sh.opts, ans:sh.ans, num:0, diff:"Hardest", explain:exp, generated:true}; }
+// ===== HARDEST BANKS =====
+const BANK = {
+"English Language":[
+{q:"Choose the option nearest in meaning to the word in CAPITALS: The principal's decision was ARBITRARY.", o:["Based on personal whim, not on reason","Very strict and harsh","Made after long consultation","Backed by the constitution"], a:0, e:"Arbitrary = based on random choice / personal whim, not on any system or reason. Trap: strict is not the same."},
+{q:"Choose the antonym of OBDURATE:", o:["Amenable / Yielding","Stubborn","Harsh","Cruel"], a:0, e:"Obdurate = stubbornly refusing to change. Antonym = amenable, willing to yield."},
+{q:"Choose the correct sentence:", o:["Neither the teacher nor the students were aware of the change.","Neither the teacher nor the students was aware of the change.","Neither the teacher nor the students is aware of the change.","Neither the teacher nor the students has been aware."], a:0, e:"With 'neither...nor', verb agrees with the nearer subject (students -> were). Most students pick 'was' - trap."},
+{q:"If she ___ harder, she would have passed. Choose the correct form:", o:["had studied","studies","has studied","will study"], a:0, e:"Third conditional: If + past perfect, would have + past participle. If she HAD studied, she WOULD HAVE passed."},
+{q:"The word 'UNPRECEDENTED' means:", o:["Never done or known before","Very old and outdated","Done with great care","Forbidden by law"], a:0, e:"Unprecedented = never happened before. Un- + precedent."},
+{q:"Choose the option that best completes: He is so ___ that he cannot be trusted with secrets.", o:["indiscreet","discreet","honest","taciturn"], a:0, e:"Indiscreet = cannot keep secrets. Discreet is opposite - trap because words look alike."},
+{q:"Identify the figure of speech: 'The wind whispered through the trees.'", o:["Personification","Simile","Hyperbole","Irony"], a:0, e:"Wind given human quality (whispered) = personification. Not simile - no like/as."},
+{q:"Which word has a different stress pattern? (1st syllable stressed in others)", o:["Above","Teacher","Table","Doctor"], a:0, e:"Above is stressed on 2nd syllable (a-BOVE). Others stressed on 1st."}
+],
+"Physics":[
+{q:"A 5 kg mass is lifted 4 m, then allowed to fall. What is its speed just before hitting ground? (g=10, ignore air)", o:["≈ 8.9 m/s","20 m/s","40 m/s","4 m/s"], a:0, e:"Step 1: PE = mgh = 5x10x4 = 200 J. Step 2: PE -> KE: ½mv² = 200 -> v² = 80 -> v = √80 ≈ 8.9 m/s. Trap: many use v = 2gh = 80."},
+{q:"A force of 20 N acts for 5 s on a 4 kg body at rest. What is its final velocity?", o:["25 m/s","4 m/s","100 m/s","20 m/s"], a:0, e:"Impulse Ft = mv. 20x5 = 4 x v -> 100 = 4v -> v = 25 m/s. Trap: 100 is momentum, not velocity."},
+{q:"A lens has f = 10 cm. Object at 15 cm. Image distance is:", o:["30 cm","6 cm","5 cm","25 cm"], a:0, e:"1/f = 1/u + 1/v -> 1/10 = 1/15 + 1/v -> 1/v = 1/10 - 1/15 = 1/30 -> v = 30 cm."},
+{q:"A 60W bulb works for 5 hours. Energy in kWh is:", o:["0.3 kWh","300 kWh","12 kWh","3 kWh"], a:0, e:"Energy = Power x Time = 60W x 5h = 300 Wh = 0.3 kWh. Trap: forget to convert W to kW."},
+{q:"If efficiency is 80% and input power is 500W, output power is:", o:["400 W","625 W","100 W","80 W"], a:0, e:"Efficiency = Output/Input x 100 -> Output = 80/100 x 500 = 400 W."},
+{q:"Two resistors 6Ω and 3Ω in parallel, then in series with 2Ω. Total resistance is:", o:["4 Ω","11 Ω","2 Ω","9 Ω"], a:0, e:"Parallel: 1/R = 1/6+1/3 = 1/2 -> R=2Ω. Series: 2+2 = 4Ω. Trap: adding all = 11Ω."}
+],
+"Chemistry":[
+{q:"What is the molarity of a solution with 8g NaOH (Mr=40) in 250 cm³?", o:["0.8 mol/dm³","0.2 mol/dm³","2.0 mol/dm³","32 mol/dm³"], a:0, e:"Moles = 8/40 = 0.2 mol. Volume = 0.25 dm³. Molarity = 0.2/0.25 = 0.8 mol/dm³. Trap: 0.2 is moles, not molarity."},
+{q:"Which oxide is amphoteric?", o:["Al2O3","CO2","Na2O","SO2"], a:0, e:"Al2O3 reacts with both acids and alkalis = amphoteric. CO2/SO2 are acidic, Na2O is basic."},
+{q:"In the electrolysis of brine, the gas at the anode is:", o:["Chlorine","Hydrogen","Oxygen","Nitrogen"], a:0, e:"Brine = NaCl solution. At anode, Cl- discharged -> Cl2 gas. H2 is at cathode."},
+{q:"If 2 moles of H2 react with 1 mole of O2, mass of water formed is: (H=1, O=16)", o:["36 g","18 g","54 g","20 g"], a:0, e:"2H2 + O2 -> 2H2O. 2 moles H2O = 2 x 18 = 36 g."},
+{q:"Which has the highest pH?", o:["0.1M NaOH","0.1M HCl","Pure water","0.1M CH3COOH"], a:0, e:"NaOH is strong alkali -> highest pH ~13. HCl is strong acid ~1."},
+{q:"The oxidation number of S in H2SO4 is:", o:["+6","+4","+2","-2"], a:0, e:"2(+1) + S + 4(-2) = 0 -> S = +6."}
+],
+"Biology":[
+{q:"A plant cell in concentrated salt solution will:", o:["Plasmolyse - protoplasm shrinks from wall","Swell and burst","Remain unchanged","Divide rapidly"], a:0, e:"Water leaves by osmosis -> plasmolysis. Animal cell would crenate, plant cell plasmolyses because of wall."},
+{q:"Which is evidence that a reaction is enzyme-controlled? It:", o:["Is denatured by high temperature","Works at all temperatures equally","Is not affected by pH","Stops only when substrate is finished"], a:0, e:"Enzymes are proteins, denatured by heat and affected by pH. Trap: all reactions speed up with heat, but enzyme stops after denaturation."},
+{q:"In a food chain, if hawks decrease, what happens to snakes and frogs in the short term?", o:["Snakes increase, frogs decrease","Both decrease","Snakes decrease, frogs increase","Both increase"], a:0, e:"Fewer hawks -> more snakes (less predation) -> snakes eat more frogs -> frogs decrease. Two-step reasoning."},
+{q:"The organelle that modifies and packages proteins is the:", o:["Golgi body","Mitochondrion","Ribosome","Lysosome"], a:0, e:"Ribosome makes protein, Golgi modifies/packages. Trap: many pick ribosome."},
+{q:"A man with blood group O marries a woman AB. Which blood groups are IMPOSSIBLE in their children?", o:["O and AB","A and B","A only","B only"], a:0, e:"O = ii, AB = IAIB. Children: IAi (A) or IBi (B) only. O (ii) and AB (IAIB) impossible."},
+{q:"Which process releases the MOST energy per glucose?", o:["Aerobic respiration","Anaerobic respiration","Photosynthesis","Fermentation"], a:0, e:"Aerobic ~38 ATP, anaerobic ~2 ATP. Photosynthesis stores, not releases."}
+],
+"Economics":[
+{q:"If price rises from ₦10 to ₦12 and quantity demanded falls from 100 to 80, elasticity is:", o:["1.0 (unitary)","0.5","2.0","0.2"], a:0, e:"%ΔQ = 20%, %ΔP = 20% -> Ed = 20/20 = 1.0 unitary. Trap: using 80/100 without %."},
+{q:"Which will shift demand curve to the RIGHT?", o:["Increase in consumer income (normal good)","Increase in price of the good","Fall in price of substitute","Increase in tax"], a:0, e:"Higher income -> more demand for normal good -> right shift. Price change is movement, not shift."},
+{q:"In a recession, government should:", o:["Increase spending / cut tax","Increase tax / cut spending","Do nothing","Increase interest rate sharply"], a:0, e:"Expansionary fiscal policy: ↑G, ↓T to boost demand. Opposite is for inflation."},
+{q:"GNP differs from GDP because GNP includes:", o:["Net income from abroad","Only goods produced inside","Government spending only","Imports only"], a:0, e:"GNP = GDP + net factor income from abroad."}
+],
+"Government":[
+{q:"Which is NOT a feature of federalism?", o:["Concentration of power in one centre","Written constitution","Supremacy of constitution","Division of powers"], a:0, e:"Federalism = division, not concentration. Concentration = unitary."},
+{q:"A bill becomes law after:", o:["Presidential assent","First reading","Committee stage","Public debate"], a:0, e:"After 3rd reading + assent. Many think 1st reading = law."},
+{q:"Which system gives the opposition a formal role as shadow government?", o:["Parliamentary / Cabinet system","Presidential system","Military rule","One-party system"], a:0, e:"Parliamentary system has shadow cabinet. Presidential has no shadow government."},
+{q:"Rule of law is BEST shown when:", o:["A minister is tried in court like any citizen","President rules by decree","Police arrest without warrant routinely","Judges take orders from president"], a:0, e:"Equality before law - even leaders face court."}
+],
+"CRS":[
+{q:"'Man shall not live by bread alone' was said during:", o:["The temptation of Jesus","The Last Supper","The Sermon on the Mount","The Transfiguration"], a:0, e:"Matthew 4 - temptation in wilderness. Trap: sermon also has famous sayings."},
+{q:"Which parable teaches persistence in prayer?", o:["The Unjust Judge / Importunate Widow","The Good Samaritan","The Prodigal Son","The Sower"], a:0, e:"Luke 18 - widow kept coming until judge acted = persistence."},
+{q:"Paul's conversion happened on the road to:", o:["Damascus","Jerusalem","Antioch","Rome"], a:0, e:"Acts 9 - road to Damascus, blinding light."}
+],
+"Literature in English":[
+{q:"'O death, where is thy sting?' is an example of:", o:["Rhetorical question / Apostrophe","Simile","Metaphor","Irony"], a:0, e:"Addressing abstract death directly = apostrophe, and question needs no answer = rhetorical."},
+{q:"In drama, dramatic irony means:", o:["Audience knows what character does not","Character knows what audience does not","Play is funny","Play ends happily"], a:0, e:"Audience knows, character does not - creates tension."},
+{q:"Which is NOT a feature of a sonnet?", o:["Has 3 stanzas of free verse","14 lines","Strict rhyme scheme","Iambic pentameter (Shakespearean)"], a:0, e:"Sonnet = 14 lines, not free verse."}
+],
+"Geography":[
+{q:"If local time at Lagos (3°E) is 12:00, what is time at Nairobi (37°E)?", o:["14:16","10:00","13:00","15:00"], a:0, e:"Difference = 34° x 4 min = 136 min = 2h 16m east = later. 12:00 + 2:16 = 14:16."},
+{q:"Which rock is formed from cooling magma?", o:["Igneous","Sedimentary","Metamorphic","Limestone"], a:0, e:"Igneous = from magma. Sedimentary = deposited, Metamorphic = changed by heat/pressure."},
+{q:"An ox-bow lake is formed by:", o:["Meander cut-off","Volcanic eruption","Glacial erosion","Sea wave action"], a:0, e:"Meander neck cut off -> ox-bow."}
+],
+"Commerce":[
+{q:"A trader buys at ₦500 and wants 40% profit on cost. Selling price is:", o:["₦700","₦540","₦900","₦600"], a:0, e:"Profit = 40% x 500 = 200. SP = 500+200 = 700. Trap: 40% on SP would be different."},
+{q:"Which document is a request for payment?", o:["Invoice","Receipt","Cheque","Voucher"], a:0, e:"Invoice requests payment, Receipt proves payment already made."}
+],
+"Accounting":[
+{q:"If opening capital ₦50,000, profit ₦12,000, drawings ₦5,000, closing capital is:", o:["₦57,000","₦67,000","₦45,000","₦62,000"], a:0, e:"Closing = Opening + Profit - Drawings = 50k+12k-5k = 57k."},
+{q:"Depreciation 10% on ₦20,000 for 2 years (straight line) = accumulated:", o:["₦4,000","₦2,000","₦3,800","₦20,000"], a:0, e:"Per year = 2,000. 2 years = 4,000. Trap: reducing balance would be 3,800."}
+],
+"Agricultural Science":[
+{q:"Which practice BEST prevents soil erosion on a slope?", o:["Terracing / Contour ploughing","Bush burning","Overgrazing","Mono-cropping"], a:0, e:"Terracing breaks slope, slows water. Others increase erosion."},
+{q:"The most limiting nutrient in most Nigerian soils is:", o:["Nitrogen","Calcium","Iron","Sulphur"], a:0, e:"Nitrogen is most commonly deficient, leached easily."}
+],
+"Computer Studies":[
+{q:"What is 1011₂ + 1101₂ in binary?", o:["11000₂","10010₂","10100₂","11110₂"], a:0, e:"11 + 13 = 24 decimal = 11000₂. Do binary addition: 1011+1101 = 11000."},
+{q:"Which is a logic gate that outputs 1 only if BOTH inputs are 1?", o:["AND","OR","NOT","XOR"], a:0, e:"AND = 1 only if both 1. OR = 1 if any 1."}
+],
+"Marketing":[
+{q:"Market segmentation by age and income is:", o:["Demographic segmentation","Geographic segmentation","Psychographic","Behavioural"], a:0, e:"Age/income = demographics."},
+{q:"If a firm lowers price to gain market share, it uses:", o:["Penetration pricing","Skimming","Premium pricing","Cost-plus"], a:0, e:"Penetration = low price to enter/gain share. Skimming = high price first."}
+],
+"Civic Education":[
+{q:"Which is the BEST example of rule of law?", o:["A governor is prosecuted for corruption like any citizen","President appoints all judges","Police arrest critics without trial","Government ignores court order"], a:0, e:"Rule of law = no one above law."},
+{q:"Voting in an election is:", o:["Both a right and a civic duty","Only for the rich","Forbidden for youth","Only a duty, not a right"], a:0, e:"Voting is both right and responsibility."}
+],
+"Further Mathematics":[
+{q:"If f(x) = x² - 5x + 6, f(4) = ?", o:["2","6","-2","10"], a:0, e:"f(4) = 16 - 20 + 6 = 2."},
+{q:"The 10th term of AP 3, 7, 11... is:", o:["39","35","43","31"], a:0, e:"a=3, d=4, Tn = a+(n-1)d = 3+9x4 = 39."}
+]
+};
+function genHardMath(i){
+  const type = i % 8;
+  let a = 2 + Math.floor(rnd(i*3+1)*7);
+  let b = 3 + Math.floor(rnd(i*5+2)*9);
+  let c = 2 + Math.floor(rnd(i*7+3)*6);
+  let q="", exp="", opts=[];
+  if(type===0){ // quadratic x^2 - (a+b)x + ab
+    let r1=a, r2=b; let sum=r1+r2, prod=r1*r2;
+    q="Solve: x² - "+sum+"x + "+prod+" = 0. What are the roots?";
+    exp="Factor: (x - "+r1+")(x - "+r2+") = 0 -> x = "+r1+" or "+r2+". Check: sum = "+sum+", product = "+prod+".";
+    opts=["x = "+r1+" or "+r2, "x = "+(r1+1)+" or "+r2, "x = "+r1+" or "+(r2+1), "x = -"+r1+" or -"+r2];
+  } else if(type===1){ // log
+    let p=2+Math.floor(rnd(i+5)*3); let v=Math.pow(2,p);
+    q="Evaluate: log₂ "+v+" + log₂ 4 - log₂ 2. (log base 2)";
+    let ans=p+2-1;
+    exp="log₂ "+v+" = "+p+" (since 2^"+p+" = "+v+"). So "+p+" + 2 - 1 = "+ans+". Trap: adding logs is not multiplying.";
+    opts=[String(ans), String(ans+1), String(ans+2), String(p)];
+  } else if(type===2){ // indices / surd
+    let n=2+Math.floor(rnd(i+2)*4);
+    q="Simplify: √( "+(n*n*3)+" ) - √( "+(n*n)+" ) + √(12). Leave in surd form.";
+    let ansVal = (n-1);
+    // sqrt(n^2*3)= n√3, sqrt(n^2)=n, sqrt12=2√3 => (n+2)√3 - n
+    let coeff=n+2;
+    exp="√("+(n*n*3)+") = "+n+"√3, √(12) = 2√3, √("+(n*n)+") = "+n+". So "+n+"√3 + 2√3 - "+n+" = "+coeff+"√3 - "+n+".";
+    opts=[coeff+"√3 - "+n, coeff+"√3 + "+n, (coeff-1)+"√3 - "+n, coeff+"√3"];
+  } else if(type===3){ // simultaneous
+    let x0=2+Math.floor(rnd(i+4)*5); let y0=1+Math.floor(rnd(i+9)*5);
+    let A1=2, B1=3, C1=2*x0+3*y0; let A2=3, B2=-1, C2=3*x0 - y0;
+    q="Solve simultaneously: "+A1+"x + "+B1+"y = "+C1+" and "+A2+"x - y = "+C2+". What is x + y?";
+    let ans=x0+y0;
+    exp="From 2nd: y = "+A2+"x - "+C2+". Substitute: "+A1+"x + "+B1+"("+A2+"x - "+C2+") = "+C1+" -> x = "+x0+", y = "+y0+". So x+y = "+ans+".";
+    opts=[String(ans), String(ans+1), String(ans-2), String(x0)];
+  } else if(type===4){ // trig
+    q="Evaluate: sin 60° × cos 30° + cos 60° × sin 30°. (Exact value)";
+    exp="sin60 = √3/2, cos30 = √3/2, cos60 = 1/2, sin30 = 1/2. So (√3/2)(√3/2) + (1/2)(1/2) = 3/4 + 1/4 = 1. This is sin(60+30)=sin90=1.";
+    opts=["1", "√3/2", "1/2", "0"];
+  } else if(type===5){ // probability 2 dice
+    let need = 7 + Math.floor(rnd(i+3)*3);
+    q="Two fair dice are thrown. What is the probability that the sum is "+need+"?";
+    let ways = need<=7 ? need-1 : 13-need;
+    exp="Total outcomes = 36. Ways to get "+need+": "+ways+" pairs. P = "+ways+"/36 = "+(ways/36).toFixed(3)+". Trap: 1/6 is only for sum 7.";
+    opts=[ways+"/36", "1/6", "1/12", "1/36"];
+  } else if(type===6){ // AP
+    let a0=3+Math.floor(rnd(i+1)*5); let d=3+Math.floor(rnd(i+2)*4); let n=8+Math.floor(rnd(i+3)*5);
+    let ans=a0+(n-1)*d;
+    q="Find the "+n+"th term of the AP: "+a0+", "+(a0+d)+", "+(a0+2*d)+", ...";
+    exp="a="+a0+", d="+d+", Tn = a+(n-1)d = "+a0+" + "+(n-1)+" x "+d+" = "+ans+". Trap: using n x d = "+(n*d)+".";
+    opts=[String(ans), String(ans+d), String(ans-d), String(n*d)];
+  } else { // percentage + profit trap
+    let cp=400+Math.floor(rnd(i+7)*600); let pct=15+Math.floor(rnd(i+11)*20);
+    let profit=Math.round(cp*pct/100); let sp=cp+profit;
+    q="A trader buys an item for ₦"+cp+" and sells at "+pct+"% profit ON COST. He then gives 10% discount on selling price. What is his final selling price?";
+    let final=Math.round(sp*0.9);
+    exp="SP before discount = ₦"+cp+" + "+pct+"% = ₦"+sp+". After 10% discount: ₦"+sp+" x 0.9 = ₦"+final+". Trap: discount on cost = ₦"+Math.round(cp*0.9)+".";
+    opts=["₦"+final, "₦"+sp, "₦"+Math.round(cp*0.9), "₦"+(sp+100)];
+  }
+  const sh=shuffleOpts(opts,0,i+999);
+  return {q:q, opts:sh.opts, ans:sh.ans, num:i+1, diff:"Hardest", explain:exp, generated:true};
+}
+function genHardPhysics(i){
+  const type=i%5; let m=3+Math.floor(rnd(i*2+5)*12); let h=4+Math.floor(rnd(i*3+7)*16); let t=2+Math.floor(rnd(i+4)*6); let u=12+Math.floor(rnd(i+6)*18); let f=8+Math.floor(rnd(i+8)*8);
+  let q="", exp="", opts=[];
+  if(type===0){ let pe=m*10*h; let v=Math.sqrt(2*10*h); let vR=Math.round(v*10)/10;
+    q="A mass of "+m+" kg is dropped from height "+h+" m. What is its velocity just before hitting ground? (g=10, ignore air)";
+    exp="PE = mgh = "+m+"x10x"+h+" = "+pe+" J. PE -> KE: ½mv² = "+pe+" -> v² = 2gh = "+(2*10*h)+" -> v = √"+(2*10*h)+" ≈ "+vR+" m/s. Trap: v = gh = "+(10*h)+".";
+    opts=["≈ "+vR+" m/s", (10*h)+" m/s", (2*10*h)+" m/s", "≈ "+(vR+2)+" m/s"];
+  } else if(type===1){ let F=20+Math.floor(rnd(i+2)*30); let t2=4+Math.floor(rnd(i+3)*6); let mass=2+Math.floor(rnd(i+4)*6); let v=F*t2/mass;
+    q="A force of "+F+" N acts for "+t2+" s on a "+mass+" kg body at rest. What is its final velocity?";
+    exp="Impulse Ft = mv -> "+F+" x "+t2+" = "+mass+" x v -> v = "+(F*t2)+"/"+mass+" = "+v+" m/s. Trap: "+(F*t2)+" is momentum, not velocity.";
+    opts=[v+" m/s", (F*t2)+" m/s", (F/mass)+" m/s", (v+5)+" m/s"];
+  } else if(type===2){ let img=1/(1/f - 1/u); img=Math.round(img*10)/10;
+    q="An object is "+u+" cm from a lens of focal length "+f+" cm. Find image distance (1/f = 1/u + 1/v).";
+    exp="1/v = 1/f - 1/u = 1/"+f+" - 1/"+u+" = "+(1/f-1/u).toFixed(3)+" -> v ≈ "+img+" cm.";
+    opts=[img+" cm", (u+f)+" cm", (u-f)+" cm", (f)+" cm"];
+  } else if(type===3){ let P=100+Math.floor(rnd(i+5)*200); let hrs=3+Math.floor(rnd(i+6)*5); let kwh=P*hrs/1000;
+    q="A "+P+"W appliance works for "+hrs+" hours. How much energy in kWh? If 1 kWh costs ₦50, what is cost?";
+    let cost=kwh*50;
+    exp="Energy = "+P+" x "+hrs+" = "+(P*hrs)+" Wh = "+kwh+" kWh. Cost = "+kwh+" x 50 = ₦"+cost+". Trap: forgetting W->kW gives ₦"+(P*hrs*50)+".";
+    opts=["₦"+cost+" ("+kwh+" kWh)", "₦"+(P*hrs*50), "₦"+(P*hrs), "₦"+(cost+100)];
+  } else { let r1=4+Math.floor(rnd(i+1)*8); let r2=4+Math.floor(rnd(i+2)*8); let par=1/(1/r1+1/r2); let tot=Math.round((par+2)*10)/10;
+    q="Resistors "+r1+"Ω and "+r2+"Ω in parallel, then in series with 2Ω. Total resistance?";
+    exp="Parallel: 1/R = 1/"+r1+" + 1/"+r2+" = "+(1/r1+1/r2).toFixed(3)+" -> R ≈ "+(Math.round(par*10)/10)+"Ω. Series: +2 = "+tot+"Ω. Trap: adding all = "+(r1+r2+2)+"Ω.";
+    opts=[tot+" Ω", (r1+r2+2)+" Ω", "2 Ω", (Math.round(par*10)/10)+" Ω"];
+  }
+  const sh=shuffleOpts(opts,0,i+777);
+  return {q:q, opts:sh.opts, ans:sh.ans, num:i+1, diff:"Hardest", explain:exp, generated:true};
+}
+function genRealQuestion(body, subject, i){
+  if(subject==="Mathematics") return genHardMath(i);
+  if(subject==="Physics") return genHardPhysics(i);
+  const bank = BANK[subject];
+  if(!bank || !bank.length){
+    const base = BANK["Economics"][i % BANK["Economics"].length];
+    const sh = shuffleOpts(base.o, base.a, i);
+    return {q:"["+body+"-"+subject+" - HARDEST] "+base.q, opts:sh.opts, ans:sh.ans, num:i+1, diff:"Hardest", explain:base.e, generated:true};
+  }
+  const base = bank[i % bank.length];
+  const cycle = Math.floor(i / bank.length);
+  let qText = base.q;
+  if(cycle>0) qText = base.q + " (Set "+(cycle+1)+")";
+  const sh = shuffleOpts(base.o, base.a, i+500);
+  return {q:"["+body+"-"+subject+" - HARDEST] "+qText, opts:sh.opts, ans:sh.ans, num:i+1, diff:"Hardest", explain:base.e, generated:true};
+}
+function gen1000Questions(body, subject){
+  const arr=[];
+  for(let i=0;i<1000;i++){ let q=genRealQuestion(body, subject, i); q.num=i+1; arr.push(q); }
+  return arr;
+}
 function isSampleOnly(list){ if(!list||!list.length) return true; return list.length<=25 && list[0].q && list[0].q.includes('Sample syllabus'); }
 function parseQ(raw, i){const qText = raw.q || raw.question || ""; const opts = raw.opts || raw.options || []; if(!qText || !opts.length) return null; let ans = 0; const c = raw.correct ?? raw.answer ?? raw.ans; if(typeof c === "number") ans = c; else if(typeof c === "string"){const t = c.trim(); if(/^[A-Da-d]$/.test(t)) ans = "ABCD".indexOf(t.toUpperCase()); else {let idx = opts.indexOf(t); if(idx === -1) idx = opts.findIndex(o => String(o).trim() === t); if(idx === -1) idx = opts.findIndex(o => String(o).trim().toLowerCase() === t.toLowerCase()); ans = idx === -1 ? 0 : idx;}} return {q:qText, opts:opts, ans:ans, num:i+1, diff:"Hard", explain: raw.explain || raw.solution || ""};}
 async function fetchGitHubQuestions(body, subject){
@@ -166,8 +372,8 @@ async function fetchGitHubQuestions(body, subject){
 async function loadFromGitHub(body, subject, silent){
   if(body==='NECO' || body==='Cambridge'){
     DB[body][subject]=gen1000Questions(body,subject); COUNTS[body][subject]=1000; adminPage=1;
-    setStatus("Generated 1000 for "+body+"/"+subject); renderAdminGrid(); renderQPreview(); updateCounts();
-    if(!silent) alert("Generated 1000 Qs for "+body+"/"+subject);
+    setStatus("✅ Generated 1000 HARDEST questions for "+body+"/"+subject); renderAdminGrid(); renderQPreview(); updateCounts();
+    if(!silent) alert("Generated 1000 HARDEST Qs for "+body+"/"+subject);
     return true;
   }
   const key=body+"/"+subject;
@@ -190,7 +396,7 @@ async function loadFromGitHub(body, subject, silent){
 }
 async function loadAllForBody(body){
   document.getElementById('loadAllMsg').innerText='Checking counts...';
-  if(body==='NECO' || body==='Cambridge'){ SUBJECTS.forEach(s=>{ COUNTS[body][s]=1000; }); document.getElementById('loadAllMsg').innerText='NECO / Cambridge: 1000 generated per subject.'; updateCounts(); return; }
+  if(body==='NECO' || body==='Cambridge'){ SUBJECTS.forEach(s=>{ COUNTS[body][s]=1000; }); document.getElementById('loadAllMsg').innerText='NECO / Cambridge: 1000 HARDEST per subject.'; updateCounts(); return; }
   let msgs=[];
   for(const s of SUBJECTS){
     try{ const p=await fetchGitHubQuestions(body,s); COUNTS[body][s]=p.length; msgs.push(s+': REAL '+p.length); }catch(e){ msgs.push(s+': No JSON'); }
@@ -202,7 +408,7 @@ function gen1000ForCurrent(){
   const b=document.getElementById('abody').value, s=document.getElementById('asub').value;
   if(b==='JAMB' || b==='WAEC'){ alert('JAMB/WAEC use REAL JSONs. Use Reload.'); return; }
   DB[b][s]=gen1000Questions(b,s); COUNTS[b][s]=1000; adminPage=1; renderAdminGrid(); renderQPreview(); updateCounts();
-  document.getElementById('genMsg').innerText='Generated 1000 Qs for '+b+'/'+s;
+  document.getElementById('genMsg').innerText='Generated 1000 HARDEST Qs for '+b+'/'+s;
 }
 function getCount(b,s){ if(COUNTS[b] && COUNTS[b][s]) return COUNTS[b][s]; if(DB[b] && DB[b][s] && DB[b][s].length) return DB[b][s].length; return 0; }
 function updateCounts(){
