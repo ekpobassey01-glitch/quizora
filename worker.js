@@ -1,49 +1,43 @@
-// quizora connected to github - test build
 export default {
   async fetch(request, env) {
-    const url = new URL(r.url);
-const path = url.pathname;
+    const url = new URL(request.url);
+    const path = url.pathname;
 
-// --- PIN API - uses D1 ---
-if (path.startsWith("/api/")) {
-  const DB = env.DB;
-  const json = (o, s=200) => new Response(JSON.stringify(o), {status:s, headers:{"Content-Type":"application/json", "Access-Control-Allow-Origin":"*"}});
-  if (r.method === "OPTIONS") return new Response(null, {headers:{"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET,POST,OPTIONS","Access-Control-Allow-Headers":"Content-Type"}});
-
-  // Create tables if not exist
-  await DB.prepare(`CREATE TABLE IF NOT EXISTS pins (code TEXT PRIMARY KEY, subject TEXT, used INTEGER DEFAULT 0, bound_device TEXT, created_at INTEGER)`).run();
-
-  if (path === "/api/generate-pin" && r.method === "POST") {
-    const b = await r.json().catch(()=>({}));
-    if (b.admin !== env.ADMIN_PIN) return json({ok:false, error:"wrong admin"}, 403);
-    const code = "QZ-" + Math.random().toString(36).slice(2,7).toUpperCase();
-    await DB.prepare(`INSERT INTO pins (code, subject, created_at) VALUES (?,?,?)`).bind(code, b.subject || "ALL", Date.now()).run();
-    return json({ok:true, pin:code});
-  }
-
-  if (path === "/api/list-pins") {
-    const {results} = await DB.prepare(`SELECT * FROM pins ORDER BY created_at DESC LIMIT 100`).all();
-    return json({ok:true, pins:results});
-  }
-
-  if (path === "/api/bind-pin" && r.method === "POST") {
-    const b = await r.json().catch(()=>({}));
-    const row = await DB.prepare(`SELECT * FROM pins WHERE code=?`).bind(b.pin).first();
-    if (!row) return json({ok:false, error:"Invalid PIN"});
-    if (row.used && row.bound_device !== b.deviceId) return json({ok:false, error:"PIN already used on another device"});
-    if (!row.used) await DB.prepare(`UPDATE pins SET used=1, bound_device=? WHERE code=?`).bind(b.deviceId, b.pin).run();
-    return json({ok:true, subject:row.subject});
-  }
-
-  if (path === "/api/validate-pin" && r.method === "POST") {
-    const b = await r.json().catch(()=>({}));
-    const row = await DB.prepare(`SELECT * FROM pins WHERE code=?`).bind(b.pin).first();
-    if (!row) return json({ok:false, error:"Invalid PIN"});
-    return json({ok:true, subject:row.subject});
-  }
-  return json({ok:false, error:"not found"}, 404);
-}
-// --- END PIN API - your old quiz code continues below ---
+    // --- PIN API - uses D1 ---
+    if (path.startsWith("/api/")) {
+      const DB = env.DB;
+      const json = (o, s=200) => new Response(JSON.stringify(o), {status:s, headers:{"Content-Type":"application/json", "Access-Control-Allow-Origin":"*"}});
+      if (request.method === "OPTIONS") return new Response(null, {headers:{"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET,POST,OPTIONS","Access-Control-Allow-Headers":"Content-Type"}});
+      if (!DB) return json({ok:false, error:"D1 DB binding missing - check wrangler.toml"}, 500);
+      await DB.prepare(`CREATE TABLE IF NOT EXISTS pins (code TEXT PRIMARY KEY, subject TEXT, used INTEGER DEFAULT 0, bound_device TEXT, created_at INTEGER)`).run();
+      if (path === "/api/generate-pin" && request.method === "POST") {
+        const b = await request.json().catch(()=>({}));
+        if (b.admin !== env.ADMIN_PIN) return json({ok:false, error:"wrong admin"}, 403);
+        const code = "QZ-" + Math.random().toString(36).slice(2,7).toUpperCase();
+        await DB.prepare(`INSERT INTO pins (code, subject, created_at) VALUES (?,?,?)`).bind(code, b.subject || "ALL", Date.now()).run();
+        return json({ok:true, pin:code});
+      }
+      if (path === "/api/list-pins") {
+        const {results} = await DB.prepare(`SELECT * FROM pins ORDER BY created_at DESC LIMIT 100`).all();
+        return json({ok:true, pins:results});
+      }
+      if (path === "/api/bind-pin" && request.method === "POST") {
+        const b = await request.json().catch(()=>({}));
+        const row = await DB.prepare(`SELECT * FROM pins WHERE code=?`).bind(b.pin).first();
+        if (!row) return json({ok:false, error:"Invalid PIN"});
+        if (row.used && row.bound_device !== b.deviceId) return json({ok:false, error:"PIN already used on another device"});
+        if (!row.used) await DB.prepare(`UPDATE pins SET used=1, bound_device=? WHERE code=?`).bind(b.deviceId, b.pin).run();
+        return json({ok:true, subject:row.subject});
+      }
+      if (path === "/api/validate-pin" && request.method === "POST") {
+        const b = await request.json().catch(()=>({}));
+        const row = await DB.prepare(`SELECT * FROM pins WHERE code=?`).bind(b.pin).first();
+        if (!row) return json({ok:false, error:"Invalid PIN"});
+        return json({ok:true, subject:row.subject});
+      }
+      return json({ok:false, error:"not found"}, 404);
+    }
+    // --- END PIN API - your old quiz code continues below ---
     const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QUIZORA Premium</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0a0f1e;color:#e2e8f0;min-height:100vh}
 .top{padding:12px 16px;background:#111a33;display:flex;justify-content:space-between;position:sticky;top:0;z-index:10}
